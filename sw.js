@@ -1,0 +1,5 @@
+const C='spatzivo2-2d704ccea5';const F=["datenschutz.html", "icon-192.png", "icon-512.png", "icon-maskable.png", "index.html", "logo-violett.webp", "manifest.webmanifest", "spatz-2d704ccea5.bin", "spatzivo-icon-180.png", "spiel.html", "zugang.json"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith(C.split('-')[0])).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r).then(x=>{if(x.ok&&!x.redirected){const y=x.clone();caches.open(C).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):Response.error()))))});
