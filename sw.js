@@ -1,5 +1,5 @@
 /* Offline-Speicher: Hauptpaket zuerst aus dem Speicher, kleine Dateien zuerst aus dem Netz (höchstens 4 Sekunden warten), Musikpakete verwaltet die App selbst */
-const C='spatzivo2-5045ebce6f',F=["datenschutz.html", "icon-192.png", "icon-512.png", "icon-maskable.png", "index.html", "logo-violett.webp", "manifest.webmanifest", "spatz-5045ebce6f.bin", "spatzivo-icon-180.png", "zugang.json"];
+const C='spatzivo2-c9910b3bdb',F=["datenschutz.html", "icon-192.png", "icon-512.png", "icon-maskable.png", "index.html", "logo-violett.webp", "manifest.webmanifest", "spatz-c9910b3bdb.bin", "spatzivo-icon-180.png", "zugang.json"];
 const holen=async c=>{for(const f of F){if(await c.match(f))continue;if(f.endsWith('.bin')){const o=await caches.match(f);if(o){await c.put(f,o);continue}}const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;await c.put(f,r)}};
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(holen).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&/^spatzivo[12]-/.test(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
